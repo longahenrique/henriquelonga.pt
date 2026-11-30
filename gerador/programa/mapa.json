@@ -53173,6 +53173,15 @@
   },
   {
    "cat": "obra",
+   "nome": "Novo Centro de Saúde da Quinta do Conde",
+   "p": [
+    38.5636,
+    -9.04911
+   ],
+   "tipo": "saude"
+  },
+  {
+   "cat": "obra",
    "nome": "Biblioteca Municipal da Quinta do Conde",
    "p": [
     38.56584,
