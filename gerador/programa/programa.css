@@ -362,3 +362,5 @@ html.sq-trava .a11y{display:none}   /* em ecrã inteiro o mapa é uma janela pr�
 /* fora do ecrã inteiro só há propostas nos cartões: a legenda só aparece em ecrã inteiro */
 .sq-leg{display:none}
 .sq-cheio .sq-leg{display:block}
+
+@media(max-width:600px){.prog .sq-lead{font-size:19px}}
