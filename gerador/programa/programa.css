@@ -364,3 +364,7 @@ html.sq-trava .a11y{display:none}   /* em ecrã inteiro o mapa é uma janela pr�
 .sq-cheio .sq-leg{display:block}
 
 @media(max-width:600px){.prog .sq-lead{font-size:19px}}
+
+/* "Mapa completo" só existe em ecrã inteiro: fora dele o mapa está bloqueado e só tem uma vista */
+.sq-vertudo:not(.sq-cheio-btn):not(.sq-sug-btn){display:none}
+.sq-cheio .sq-vertudo:not(.sq-cheio-btn):not(.sq-sug-btn){display:block}
