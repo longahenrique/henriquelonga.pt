@@ -127,7 +127,17 @@ var ILU = (function () {
   map.on('popupopen', function (e) { rodaParaMapa(e.popup && e.popup._container); });
   // fora do ecrã inteiro o mapa fica fixo (sem arrastar nem zoom): a página desliza à vontade e as pessoas usam os botões e os cartões, que já mostram os sítios certos; cliques, balões e pinos continuam a funcionar. Para explorar, abre-se o ecrã inteiro
   // por defeito o Leaflet desloca o mapa para o balão caber (pinos na ponta): fora do ecrã inteiro o mapa não anda
-  (function () { var ajusta = L.Popup.prototype._adjustPan; L.Popup.include({ _adjustPan: function () { if (!el.classList.contains('sq-cheio')) return; return ajusta.apply(this, arguments); } }); })();
+  (function () { var ajusta = L.Popup.prototype._adjustPan; L.Popup.include({ _adjustPan: function () { if (!el.classList.contains('sq-cheio')) { prendeBalao(this); return; } return ajusta.apply(this, arguments); } }); })();
+  // fora do ecrã inteiro o mapa não anda: em vez de o mover, o balão desloca-se para ficar todo dentro do mapa (a ponta continua no ponto)
+  function prendeBalao(pop) {
+    var c = pop && pop._container, w = c && c.querySelector('.leaflet-popup-content-wrapper'); if (!w) return;
+    w.style.transform = '';
+    var m = map.getContainer().getBoundingClientRect(), r = w.getBoundingClientRect(), g = 8, dx = 0, dy = 0;
+    if (r.right > m.right - g) dx = m.right - g - r.right; if (r.left + dx < m.left + g) dx = m.left + g - r.left;
+    if (r.top < m.top + g) dy = m.top + g - r.top;
+    var maxX = Math.max(0, r.width / 2 - 22); dx = Math.max(-maxX, Math.min(maxX, dx));
+    if (dx || dy) w.style.transform = 'translate(' + Math.round(dx) + 'px,' + Math.round(dy) + 'px)';
+  }
   function mexer(on) { ['dragging', 'touchZoom', 'scrollWheelZoom', 'doubleClickZoom', 'boxZoom', 'keyboard'].forEach(function (h) { if (map[h]) map[h][on ? 'enable' : 'disable'](); }); }
   mexer(false);
   var camadaOSM = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, updateWhenIdle: true, updateWhenZooming: false, keepBuffer: 4, className: 'sq-osm', attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>' }).addTo(map);
