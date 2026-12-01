@@ -93,8 +93,9 @@
   });
 
   map.on('popupopen', function () { if (aberto) map.closePopup(); });   // a desenhar, um clique sobre uma linha existente não abre o balão: marca o ponto
+  var reesconde = false;
   function abrirPainel() {
-    if (window.SQ.mostrarCartoes) window.SQ.mostrarCartoes();
+    reesconde = !!(window.SQ.mostrarCartoes && window.SQ.mostrarCartoes());   // estavam escondidos: voltam a esconder-se ao fechar
     aberto = true; coluna.classList.add('sq-sug-on'); painel.hidden = false; map.doubleClickZoom.disable(); map.getContainer().classList.add('sq-sug-modo');
     if (window.SQ.propostasPorDefeito) window.SQ.propostasPorDefeito();
     if (!map.hasLayer(g)) g.addTo(map); desenha(); texto(); var r = $('input[type=radio]:checked'); if (r) r.focus({ preventScroll: true });
@@ -102,6 +103,7 @@
   function fechar(limpa) {
     aberto = false; coluna.classList.remove('sq-sug-on'); painel.hidden = true; if (corpoMapa.classList.contains('sq-cheio-corpo')) map.doubleClickZoom.enable(); map.getContainer().classList.remove('sq-sug-modo');
     if (limpa) { pts = []; g.clearLayers(); desc.value = ''; }
+    if (reesconde) { reesconde = false; if (window.SQ.esconderCartoes) window.SQ.esconderCartoes(); }
     if (!abrir.hidden) abrir.focus();
   }
   // só no ecrã inteiro e no computador (cartão ao lado do mapa): no telemóvel desenhar num mapa pequeno seria demasiado complicado
