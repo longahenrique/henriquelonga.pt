@@ -379,3 +379,6 @@ html.sq-trava .a11y{display:none}   /* em ecrã inteiro o mapa é uma janela pr�
 /* computador, ecrã inteiro, sem cartão escolhido: botão (junto dos outros do mapa) para esconder a coluna dos cartões */
 .sq-cart-btn[hidden]{display:none!important}
 @media(min-width:980px){.sq-corpo.sq-cheio-corpo.sq-sem-cart{grid-template-columns:minmax(0,1fr)}.sq-sem-cart .sq-col-cartao{display:none}}
+
+/* nome do ponto: quebra em linhas em vez de sair do mapa */
+.sq .leaflet-tooltip.sq-nome-ponto{white-space:normal;width:max-content;box-sizing:border-box}

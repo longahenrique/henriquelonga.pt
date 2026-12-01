@@ -138,6 +138,21 @@ var ILU = (function () {
     var maxX = Math.max(0, r.width / 2 - 22); dx = Math.max(-maxX, Math.min(maxX, dx));
     if (dx || dy) w.style.transform = 'translate(' + Math.round(dx) + 'px,' + Math.round(dy) + 'px)';
   }
+  // a etiqueta com o nome (ao passar/tocar num ponto) também fica toda dentro do mapa: desloca-se para o lado e, se for comprida, quebra em linhas
+  function prendeNome(t) {
+    var c = t && t._container; if (!c) return;
+    c.style.marginLeft = ''; c.style.marginTop = '';
+    var m = map.getContainer().getBoundingClientRect(), r = c.getBoundingClientRect(), g = 8, dx = 0, dy = 0;
+    if (r.right > m.right - g) dx = m.right - g - r.right; if (r.left + dx < m.left + g) dx = m.left + g - r.left;
+    if (r.top < m.top + g) dy = m.top + g - r.top; else if (r.bottom > m.bottom - g) dy = m.bottom - g - r.bottom;
+    if (dx) c.style.marginLeft = Math.round(dx) + 'px'; if (dy) c.style.marginTop = Math.round(dy) + 'px';
+  }
+  map.on('tooltipopen', function (e) { var t = e.tooltip; if (t && t._container) { t._container.style.maxWidth = Math.max(140, Math.min(260, map.getContainer().clientWidth - 24)) + 'px'; prendeNome(t); } });
+  // com o mapa a mexer (ecrã inteiro) volta a ajustar o que estiver aberto: nome e balão
+  map.on('moveend zoomend', function () {
+    map.eachLayer(function (l) { var tt = l.getTooltip && l.getTooltip(); if (tt && tt.isOpen && tt.isOpen()) prendeNome(tt); });
+    if (map._popup && map._popup._container) prendeBalao(map._popup);
+  });
   function mexer(on) { ['dragging', 'touchZoom', 'scrollWheelZoom', 'doubleClickZoom', 'boxZoom', 'keyboard'].forEach(function (h) { if (map[h]) map[h][on ? 'enable' : 'disable'](); }); }
   mexer(false);
   var camadaOSM = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, updateWhenIdle: true, updateWhenZooming: false, keepBuffer: 4, className: 'sq-osm', attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>' }).addTo(map);
