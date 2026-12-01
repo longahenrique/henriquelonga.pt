@@ -235,6 +235,7 @@ var ILU = (function () {
   var gPontos = {}, rotPontos = [], uiOn = {}, catOn = {}; var levMan = false;   // a pessoa mexeu à mão em "Já existe": o modo leve automático deixa de lhe mexer
   CATS.forEach(function (c) { catOn[c.id] = true; });
   var camadasZona = {}, atual = null, legRender = function () {}, notasRender = function () {};
+  var cartBtn = function () {};   // botão "Esconder/Mostrar cartões" (computador, ecrã inteiro, sem cartão escolhido)
   function kmDe(c) { var t = 0; for (var i = 1; i < c.length; i++) t += map.distance(c[i - 1], c[i]); return t / 1000; }
   var ciclos = linhasObj.filter(function (o) { return o.l.camada === 'ativos'; });
   var kmCiclo = Math.round(ciclos.reduce(function (a, o) { return a + kmDe(o.l.coords); }, 0));
@@ -421,6 +422,17 @@ var ILU = (function () {
     }
     alca.addEventListener('pointerup', fim); alca.addEventListener('pointercancel', fim);
     alca.addEventListener('keydown', function (e) { if (e.key === 'ArrowUp' || e.key === 'ArrowDown') { e.preventDefault(); altura(Math.max(minAlca(), Math.min(window.innerHeight - 110, colC.getBoundingClientRect().height + (e.key === 'ArrowUp' ? 60 : -60)))); map.invalidateSize(); } });
+    var semCart = false, cb = document.createElement('button');
+    cb.type = 'button'; cb.className = 'sq-cart-btn'; cb.hidden = true; corpo.appendChild(cb);
+    cartBtn = function () {
+      var desk = window.matchMedia && window.matchMedia('(min-width:980px)').matches, ec = el.classList.contains('sq-cheio');
+      if (!ec || !desk) { semCart = false; corpo.classList.remove('sq-sem-cart'); cb.hidden = true; return; }
+      if (atual) semCart = false;   // ao escolher um cartão, a coluna volta
+      corpo.classList.toggle('sq-sem-cart', semCart);
+      cb.hidden = !!atual; cb.classList.toggle('sq-cart-btn-m', semCart); cb.textContent = semCart ? 'Mostrar cartões' : 'Esconder cartões'; cb.setAttribute('aria-expanded', semCart ? 'false' : 'true');
+    };
+    cb.addEventListener('click', function () { semCart = !semCart; cartBtn(); map.invalidateSize(); setTimeout(function () { map.invalidateSize(); moldura(); }, 60); });
+    window.addEventListener('resize', function () { cartBtn(); });
     var antesCheio = null;
     function cheio(on) {
       if (!on) { altura(null); ultimaAlt = null; }
@@ -433,6 +445,7 @@ var ILU = (function () {
       var no = corpo; while (no && no !== document.body) { var pai = no.parentElement; if (pai) [].forEach.call(pai.children, function (irmao) { if (irmao !== no) { if (on) irmao.setAttribute('inert', ''); else irmao.removeAttribute('inert'); } }); no = pai; }
       mexer(on);
       if (on) antesCheio = { ui: JSON.parse(JSON.stringify(uiOn)), cat: JSON.parse(JSON.stringify(catOn)), f: filtro };   // estado de antes do ecrã inteiro, para voltar a ele ao sair
+      cartBtn();
       legRender(); moldura(); setTimeout(function () { map.invalidateSize(); if (atual) escolher(atual, true); else verTudo();
         if (!on && antesCheio && !atual) { uiOn = antesCheio.ui; catOn = antesCheio.cat; filtro = antesCheio.f; UI.forEach(function (u) { var cx = document.querySelector('#sq-camadas input[data-ui="' + u.id + '"]'); if (cx) cx.checked = !!uiOn[u.id]; }); visibilidade(); legRender(); }   // ao sair, volta tudo ao que estava antes
         if (on) { filtro = null; UI.forEach(function (u) { uiOn[u.id] = true; var cx = document.querySelector('#sq-camadas input[data-ui="' + u.id + '"]'); if (cx) cx.checked = true; }); if (nivelLeve() < 1) CATS.forEach(function (c) { catOn[c.id] = true; }); visibilidade(); legRender(); }   // ao entrar em ecrã inteiro, tudo na legenda vem marcado e aparece no mapa (menos "Já existe" se o modo leve estiver ativo)
@@ -550,6 +563,7 @@ var ILU = (function () {
     var z = cartao(id);
     if (atual && camadasZona[atual] && gZona.hasLayer(camadasZona[atual])) gZona.removeLayer(camadasZona[atual]);
     atual = id || null;
+    var tinhaSemCart = !!document.querySelector('.sq-sem-cart'); cartBtn(); if (tinhaSemCart && !document.querySelector('.sq-sem-cart')) map.invalidateSize();
     if (!z) { filtro = null; mini.hidden = true; if (voar) UI.forEach(function (u) { uiOn[u.id] = voar !== 'vazio'; var cx = document.querySelector('#sq-camadas input[data-ui="' + u.id + '"]'); if (cx) cx.checked = voar !== 'vazio'; }); visibilidade(); if (voar) verTudo(); return; }
     var c = camadasZona[id];
     if (CONTORNO || (['en10', 'variante', 'almocreves', 'acessocoina'].indexOf(id) < 0 && (DADOS.zonas.filter(function (q) { return q.id === id; })[0] || {}).geo)) gZona.addLayer(c);   // sem contorno: só zoom e foco (a Marginal é uma linha e mantém-se)
