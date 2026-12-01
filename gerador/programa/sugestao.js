@@ -94,6 +94,7 @@
 
   map.on('popupopen', function () { if (aberto) map.closePopup(); });   // a desenhar, um clique sobre uma linha existente não abre o balão: marca o ponto
   function abrirPainel() {
+    if (window.SQ.mostrarCartoes) window.SQ.mostrarCartoes();
     aberto = true; coluna.classList.add('sq-sug-on'); painel.hidden = false; map.doubleClickZoom.disable(); map.getContainer().classList.add('sq-sug-modo');
     if (window.SQ.propostasPorDefeito) window.SQ.propostasPorDefeito();
     if (!map.hasLayer(g)) g.addTo(map); desenha(); texto(); var r = $('input[type=radio]:checked'); if (r) r.focus({ preventScroll: true });

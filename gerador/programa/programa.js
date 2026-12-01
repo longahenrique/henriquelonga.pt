@@ -250,7 +250,7 @@ var ILU = (function () {
   var gPontos = {}, rotPontos = [], uiOn = {}, catOn = {}; var levMan = false;   // a pessoa mexeu à mão em "Já existe": o modo leve automático deixa de lhe mexer
   CATS.forEach(function (c) { catOn[c.id] = true; });
   var camadasZona = {}, atual = null, legRender = function () {}, notasRender = function () {};
-  var cartBtn = function () {};   // botão "Esconder/Mostrar cartões" (computador, ecrã inteiro, sem cartão escolhido)
+  var cartBtn = function () {}, mostrarCart = function () {};   // botão "Esconder/Mostrar cartões" (computador, ecrã inteiro, sem cartão escolhido)
   function kmDe(c) { var t = 0; for (var i = 1; i < c.length; i++) t += map.distance(c[i - 1], c[i]); return t / 1000; }
   var ciclos = linhasObj.filter(function (o) { return o.l.camada === 'ativos'; });
   var kmCiclo = Math.round(ciclos.reduce(function (a, o) { return a + kmDe(o.l.coords); }, 0));
@@ -448,6 +448,7 @@ var ILU = (function () {
     };
     cb.addEventListener('click', function () { semCart = !semCart; cartBtn(); map.invalidateSize(); setTimeout(function () { map.invalidateSize(); moldura(); }, 60); });
     window.addEventListener('resize', function () { cartBtn(); });
+    mostrarCart = function () { if (!semCart) return; semCart = false; cartBtn(); map.invalidateSize(); setTimeout(function () { map.invalidateSize(); moldura(); }, 60); };   // "Sugerir no mapa" precisa da coluna
     var antesCheio = null;
     function cheio(on) {
       if (!on) { altura(null); ultimaAlt = null; }
@@ -865,7 +866,7 @@ var ILU = (function () {
     map.on('moveend zoomend', function () { clearTimeout(fim); if (ep) fim = setTimeout(avalia, 250); });
     return function () { return nivel; };
   })();
-  window.SQ = { escolher: escolher, nivelLeve: nivelLeve, mapa: map, esc: esc, cats: CATS,
+  window.SQ = { mostrarCartoes: function () { mostrarCart(); }, escolher: escolher, nivelLeve: nivelLeve, mapa: map, esc: esc, cats: CATS,
     // ao abrir "Sugerir no mapa": se a legenda não tem nenhuma proposta ligada, liga-as (para ver o que já está proposto); o que a pessoa já tinha ligado fica como está
     propostasPorDefeito: function () {
       if (UI.some(function (u) { return u.id !== 'existe' && uiOn[u.id]; })) return;
