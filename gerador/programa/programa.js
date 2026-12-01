@@ -423,13 +423,13 @@ var ILU = (function () {
     alca.addEventListener('pointerup', fim); alca.addEventListener('pointercancel', fim);
     alca.addEventListener('keydown', function (e) { if (e.key === 'ArrowUp' || e.key === 'ArrowDown') { e.preventDefault(); altura(Math.max(minAlca(), Math.min(window.innerHeight - 110, colC.getBoundingClientRect().height + (e.key === 'ArrowUp' ? 60 : -60)))); map.invalidateSize(); } });
     var semCart = false, cb = document.createElement('button');
-    cb.type = 'button'; cb.className = 'sq-cart-btn'; cb.hidden = true; corpo.appendChild(cb);
+    cb.type = 'button'; cb.className = 'sq-vertudo sq-cart-btn'; cb.hidden = true; d.appendChild(cb);   // junto dos outros botões do mapa
     cartBtn = function () {
       var desk = window.matchMedia && window.matchMedia('(min-width:980px)').matches, ec = el.classList.contains('sq-cheio');
       if (!ec || !desk) { semCart = false; corpo.classList.remove('sq-sem-cart'); cb.hidden = true; return; }
       if (atual) semCart = false;   // ao escolher um cartão, a coluna volta
       corpo.classList.toggle('sq-sem-cart', semCart);
-      cb.hidden = !!atual; cb.classList.toggle('sq-cart-btn-m', semCart); cb.textContent = semCart ? 'Mostrar cartões' : 'Esconder cartões'; cb.setAttribute('aria-expanded', semCart ? 'false' : 'true');
+      cb.hidden = !!atual; cb.textContent = semCart ? 'Mostrar cartões' : 'Esconder cartões'; cb.setAttribute('aria-expanded', semCart ? 'false' : 'true');
     };
     cb.addEventListener('click', function () { semCart = !semCart; cartBtn(); map.invalidateSize(); setTimeout(function () { map.invalidateSize(); moldura(); }, 60); });
     window.addEventListener('resize', function () { cartBtn(); });
