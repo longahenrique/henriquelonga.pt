@@ -367,7 +367,7 @@ var ILU = (function () {
     L.DomEvent.on(b, 'click', function () { var a = b.getAttribute('aria-expanded') === 'true'; b.setAttribute('aria-expanded', a ? 'false' : 'true'); p.hidden = a; b.textContent = a ? 'Mostrar legenda' : 'Esconder legenda'; });
     legRender = function () {
       var cheio = el.classList.contains('sq-cheio'), act = UI.filter(function (u) { return cheio || uiOn[u.id]; });   // o menu de camadas só aparece em ecrã inteiro
-      var h = (cheio ? '<div class="sq-leg-cab"><p class="sq-leg-t">O que ver no mapa</p><button type="button" class="sq-leg-tudo" data-tudo>' + (tudoLigado() ? 'Limpar tudo' : 'Marcar tudo') + '</button></div>' : '<p class="sq-leg-t">Legenda</p>') + '<ul class="sq-leg-l">' + act.map(function (u) {
+      var h = (cheio ? '<div class="sq-leg-cab"><p class="sq-leg-t">Mostrar no mapa</p><button type="button" class="sq-leg-tudo" data-tudo>' + (tudoLigado() ? 'Limpar tudo' : 'Marcar tudo') + '</button></div>' : '<p class="sq-leg-t">Legenda</p>') + '<ul class="sq-leg-l">' + act.map(function (u) {
         var sw = '<i class="l" style="background:' + u.cor + '"></i>';
         return '<li>' + (cheio ? '<label><input type="checkbox" data-ui="' + u.id + '"' + (uiOn[u.id] ? ' checked' : '') + '>' + sw + esc(u.nome) + '</label>' : sw + esc(u.nome)) + '</li>';
       }).join('') + '</ul>';
@@ -446,7 +446,8 @@ var ILU = (function () {
       corpo.classList.toggle('sq-sem-cart', semCart);
       cb.hidden = false; cb.textContent = semCart ? 'Mostrar cartões' : 'Esconder cartões'; cb.setAttribute('aria-expanded', semCart ? 'false' : 'true');
     };
-    cb.addEventListener('click', function () { semCart = !semCart; cartBtn(); map.invalidateSize(); setTimeout(function () { map.invalidateSize(); moldura(); }, 60); });
+    cb.addEventListener('click', function () { if (!semCart && window.SQ && window.SQ.fecharSugerir) window.SQ.fecharSugerir();   // a esconder: o "Sugerir" fecha, e ao mostrar volta a página inicial dos cartões
+      semCart = !semCart; cartBtn(); map.invalidateSize(); setTimeout(function () { map.invalidateSize(); moldura(); }, 60); });
     window.addEventListener('resize', function () { cartBtn(); });
     mostrarCart = function () { if (!semCart) return false; semCart = false; cartBtn(); map.invalidateSize(); setTimeout(function () { map.invalidateSize(); moldura(); }, 60); return true; };
     esconderCart = function () { semCart = true; cartBtn(); map.invalidateSize(); setTimeout(function () { map.invalidateSize(); moldura(); }, 60); };   // "Sugerir no mapa" precisa da coluna

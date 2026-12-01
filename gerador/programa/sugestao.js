@@ -94,6 +94,7 @@
 
   map.on('popupopen', function () { if (aberto) map.closePopup(); });   // a desenhar, um clique sobre uma linha existente não abre o balão: marca o ponto
   var reesconde = false;
+  window.SQ.fecharSugerir = function () { reesconde = false; if (aberto) fechar(false); };
   function abrirPainel() {
     reesconde = !!(window.SQ.mostrarCartoes && window.SQ.mostrarCartoes());   // estavam escondidos: voltam a esconder-se ao fechar
     aberto = true; coluna.classList.add('sq-sug-on'); painel.hidden = false; map.doubleClickZoom.disable(); map.getContainer().classList.add('sq-sug-modo');
