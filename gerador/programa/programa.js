@@ -400,9 +400,9 @@ var ILU = (function () {
   function verTudo() { map.fitBounds(limites, { padding: [24, 24] }); }
   verTudo();
   var Ctl = L.Control.extend({ options: { position: 'topright' }, onAdd: function () {
-    var d = L.DomUtil.create('div', 'leaflet-bar sq-ctl'), b = L.DomUtil.create('button', 'sq-vertudo', d), f = L.DomUtil.create('button', 'sq-vertudo sq-cheio-btn', d);
-    b.type = 'button'; b.textContent = 'Mapa completo'; b.setAttribute('aria-label', 'Afastar para ver o mapa completo'); f.type = 'button'; f.textContent = 'Ecrã inteiro'; f.setAttribute('aria-pressed', 'false');
-    L.DomEvent.disableClickPropagation(d); L.DomEvent.on(b, 'click', function () { map.closePopup(); verTudo(); });
+    var d = L.DomUtil.create('div', 'leaflet-bar sq-ctl'), f = L.DomUtil.create('button', 'sq-vertudo sq-cheio-btn', d);
+    f.type = 'button'; f.textContent = 'Ecrã inteiro'; f.setAttribute('aria-pressed', 'false');
+    L.DomEvent.disableClickPropagation(d);
     var colC = document.querySelector('.sq-col-cartao'), alca = document.createElement('button'), ultimaAlt = null;
     alca.type = 'button'; alca.className = 'sq-alca'; alca.setAttribute('aria-label', 'Ajustar a altura dos cartões: arrasta, ou toca para esconder e mostrar'); alca.innerHTML = '<span aria-hidden="true"></span>';
     if (colC) colC.insertBefore(alca, colC.firstChild);
