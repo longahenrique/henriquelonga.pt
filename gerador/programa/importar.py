@@ -10,9 +10,11 @@ def pos(e):
     if 'lat' in e: return [round(e['lat'], 5), round(e['lon'], 5)]
     c = e.get('center'); return [round(c['lat'], 5), round(c['lon'], 5)] if c else None
 SOCIAL = r'Centro Comunit|Centro de Conv|Sénior|Lar |Cercizimbra|APPDA|CPCJ|C\.A\.S\.C\.U\.Z|Raio de Luz|As Tias|Sociedade Santanense|ABAS'   # apoio social e comunitário
+NAUTICO = r'mergulh|n[áa]utic|windsurf|kitesurf|canoag|vela\b'
 def cat(t):
     a, l, s, r, h = t.get('amenity'), t.get('leisure'), t.get('shop'), t.get('railway'), t.get('highway')
     if l in ('park', 'garden'): return 'parque'
+    if a in ('school', 'community_centre') and re.search(NAUTICO, t.get('name') or '', re.I): return 'desporto'   # escolas de mergulho e centros de desportos náuticos
     if a in ('school', 'college', 'university'): return 'escola'
     if a in ('clinic', 'doctors', 'hospital'): return 'saude'
     if a == 'pharmacy': return 'farmacia'
@@ -65,7 +67,7 @@ if os.path.exists(f):
         if c == 'escola' and not re.search(r'Escola|Agrupamento|Colégio|Universidade', n): continue
         if c == 'servicos' and not re.search(r'Câmara|Junta|Loja do Cidadão|Balcão|CTT|Finanças|Segurança Social|Tribunal|Espaço Cidadão|Tesouraria', n): continue
         if c == 'cultura' and not re.search(r'Biblioteca|Cine|Teatro|Auditório|Museu|Centro Cultural|Casa da|Galeria|Multiusos', n): continue
-        if c == 'desporto' and not re.search(r'Pavilhão|Piscina|Estádio|Complexo|Campo|Polidesportivo', n): continue
+        if c == 'desporto' and not re.search(r'Pavilhão|Piscina|Estádio|Complexo|Campo|Polidesportivo|Mergulho|Náutic|Nautic', n): continue
         if c == 'mercado' and not re.search(r'Mercado|Pingo Doce|Continente|Lidl|Intermarché|Aldi|Minipreço|Mini Preço|Auchan|Meu Super|Recheio', n): continue
         if c == 'igreja' and not re.search(r'^(Igreja|Capela|Ermida|Santuário|Convento|Matriz)', n): continue
         if any(q['cat'] == c and q['nome'].lower() == n.lower() and math.hypot((q['p'][0]-p[0])*111320, (q['p'][1]-p[1])*87000) < 300 for q in pts): continue   # mesmo nome e tipo a menos de 300 m

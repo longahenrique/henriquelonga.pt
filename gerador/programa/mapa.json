@@ -51764,7 +51764,15 @@
    ]
   },
   {
-   "cat": "escola",
+   "cat": "desporto",
+   "nome": "Centro Municipal de Atividades Náuticas",
+   "p": [
+    38.50875,
+    -9.17359
+   ]
+  },
+  {
+   "cat": "desporto",
    "nome": "Nautilus Escola de Mergulho",
    "p": [
     38.43782,
@@ -51949,7 +51957,7 @@
   },
   {
    "cat": "escola",
-   "nome": "Escola Básica n.º 3 da Quinta do Conde",
+   "nome": "Escola Básica e Jardim de Infância da Quinta do Conde n.º 3",
    "p": [
     38.57259,
     -9.04967
@@ -51957,7 +51965,7 @@
   },
   {
    "cat": "escola",
-   "nome": "Escola Básica Pinhal do General",
+   "nome": "Escola Básica do 1º Ciclo e Jardim de Infância do Pinhal de General",
    "p": [
     38.56283,
     -9.05379
@@ -52165,7 +52173,7 @@
   },
   {
    "cat": "escola",
-   "nome": "Escola Básica da Boa Água",
+   "nome": "Escola Básica Integrada da Boa Água",
    "p": [
     38.55468,
     -9.0505
@@ -52301,7 +52309,7 @@
   },
   {
    "cat": "escola",
-   "nome": "Escola Básica n.º 2 da Quinta do Conde",
+   "nome": "Escola Básica do 1º Ciclo nº 2 da Quinta do Conde",
    "p": [
     38.55283,
     -9.04919
@@ -52309,7 +52317,7 @@
   },
   {
    "cat": "escola",
-   "nome": "Escola Básica nº 2",
+   "nome": "Escola Básica e Jardim de Infância do Polo do Conde 2",
    "p": [
     38.56132,
     -9.03794
@@ -52381,7 +52389,7 @@
   },
   {
    "cat": "escola",
-   "nome": "Escola Básica do Casal do Sapo",
+   "nome": "Escola Básica e Jardim de Infância do Casal do Sapo",
    "p": [
     38.55347,
     -9.08139
@@ -53169,6 +53177,22 @@
    "p": [
     38.56518,
     -9.03738
+   ]
+  },
+  {
+   "cat": "cultura",
+   "nome": "Anfiteatro da Boa Água",
+   "p": [
+    38.55465,
+    -9.04664
+   ]
+  },
+  {
+   "cat": "escola",
+   "nome": "Jardim de Infância da Quinta do Conde",
+   "p": [
+    38.5706,
+    -9.04465
    ]
   },
   {

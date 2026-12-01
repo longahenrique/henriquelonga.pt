@@ -368,3 +368,10 @@ html.sq-trava .a11y{display:none}   /* em ecrã inteiro o mapa é uma janela pr�
 /* "Mapa completo" só existe em ecrã inteiro: fora dele o mapa está bloqueado e só tem uma vista */
 .sq-vertudo:not(.sq-cheio-btn):not(.sq-sug-btn){display:none}
 .sq-cheio .sq-vertudo:not(.sq-cheio-btn):not(.sq-sug-btn){display:block}
+
+.sq-leg-cab{display:block}
+.sq-leg-cab .sq-leg-t{margin-bottom:6px}
+.sq-leg-cab+.sq-leg-l{margin-top:8px}
+.sq-leg-tudo{font:700 12px/1.2 Archivo,"Archivo Fallback","Helvetica Neue",Arial,sans-serif;padding:5px 9px;border:2px solid #141414;border-radius:5px;background:#fff;color:#141414;cursor:pointer;white-space:nowrap}
+.sq-leg-tudo:hover{background:#f1ede3}
+.sq-leg-tudo:focus-visible{outline:3px solid var(--accent);outline-offset:2px}

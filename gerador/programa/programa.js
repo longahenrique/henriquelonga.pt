@@ -351,15 +351,23 @@ var ILU = (function () {
     L.DomEvent.on(b, 'click', function () { var a = b.getAttribute('aria-expanded') === 'true'; b.setAttribute('aria-expanded', a ? 'false' : 'true'); p.hidden = a; b.textContent = a ? 'Mostrar legenda' : 'Esconder legenda'; });
     legRender = function () {
       var cheio = el.classList.contains('sq-cheio'), act = UI.filter(function (u) { return cheio || uiOn[u.id]; });   // o menu de camadas só aparece em ecrã inteiro
-      var h = '<p class="sq-leg-t">' + (cheio ? 'O que ver no mapa' : 'Legenda') + '</p><ul class="sq-leg-l">' + act.map(function (u) {
+      var h = (cheio ? '<div class="sq-leg-cab"><p class="sq-leg-t">O que ver no mapa</p><button type="button" class="sq-leg-tudo" data-tudo>' + (tudoLigado() ? 'Limpar tudo' : 'Marcar tudo') + '</button></div>' : '<p class="sq-leg-t">Legenda</p>') + '<ul class="sq-leg-l">' + act.map(function (u) {
         var sw = '<i class="l" style="background:' + u.cor + '"></i>';
         return '<li>' + (cheio ? '<label><input type="checkbox" data-ui="' + u.id + '"' + (uiOn[u.id] ? ' checked' : '') + '>' + sw + esc(u.nome) + '</label>' : sw + esc(u.nome)) + '</li>';
       }).join('') + '</ul>';
       if (uiOn.existe) h += '<p class="sq-leg-t">Já existe</p><ul class="sq-leg-l">' + CATS.filter(function (c) { return c.id !== 'obra'; }).map(function (c) { return '<li><label><input type="checkbox" data-cat="' + c.id + '"' + (catOn[c.id] ? ' checked' : '') + '><span class="sq-ico-l" style="background:' + c.cor + '">' + c.svg + '</span>' + esc(c.nome) + '</label></li>'; }).join('') + '</ul>';
       p.innerHTML = h;
     };
+    // um só botão: se está tudo marcado limpa, senão marca tudo
+    function tudoLigado() { return UI.every(function (u) { return uiOn[u.id]; }) && CATS.every(function (c) { return c.id === 'obra' || catOn[c.id]; }); }
+    function tudoRot() { var bt = p.querySelector('[data-tudo]'); if (bt) bt.textContent = tudoLigado() ? 'Limpar tudo' : 'Marcar tudo'; }
+    L.DomEvent.on(p, 'click', function (e) { var t = e.target; if (!t.closest || !t.closest('[data-tudo]')) return;
+      var on = !tudoLigado(); filtro = null; levMan = true;
+      UI.forEach(function (u) { uiOn[u.id] = on; var cx = document.querySelector('#sq-camadas input[data-ui="' + u.id + '"]'); if (cx) cx.checked = on; });
+      CATS.forEach(function (c) { if (c.id !== 'obra') catOn[c.id] = on; });   // "Já existe" não tem caixa própria: as categorias é que o ligam e desligam
+      visibilidade(); legRender(); var bt = p.querySelector('[data-tudo]'); if (bt) bt.focus(); });
     L.DomEvent.on(p, 'change', function (e) { var t = e.target; if (!t.getAttribute) return; filtro = null;   // ao mexer na legenda, as camadas aparecem no mapa todo, mesmo com um cartão aberto
-      var u = t.getAttribute('data-ui'); if (u) { definir(u, t.checked); return; } var id = t.getAttribute('data-cat'); if (!id) return; levMan = true; catOn[id] = t.checked; visibilidade(); });
+      var u = t.getAttribute('data-ui'); if (u) { definir(u, t.checked); tudoRot(); return; } var id = t.getAttribute('data-cat'); if (!id) return; levMan = true; catOn[id] = t.checked; visibilidade(); tudoRot(); });
     if (el.clientWidth < 600 || !window.matchMedia('(min-width:1200px)').matches || L.Browser.mobile) setTimeout(function () { b.click(); }, 0);
     return d;
   } });
