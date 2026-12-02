@@ -930,9 +930,9 @@ for _f in glob.glob('_site/*.html')+glob.glob('_site/opiniao/*.html'):
     if _old in _t: _t=_t.replace(_old,_new)
     open(_f,'w',encoding='utf-8').write(_t)
 
-# ---------- /jogo: página escondida (sem link no site, fora do sitemap, noindex) ----------
+# ---------- /politica-pixel: página escondida (sem link no site, fora do sitemap, noindex) ----------
 # escrita no fim, para não passar pelos ajustes feitos às restantes páginas
-_j=open('gerador/jogo.html',encoding='utf-8').read()
+_j=open('gerador/politica-pixel.html',encoding='utf-8').read()
 if 'name="robots"' not in _j:
     _j=_j.replace('<head>','<head>\n<meta name="robots" content="noindex,nofollow,noarchive,nosnippet">',1)
-open('_site/jogo.html','w',encoding='utf-8').write(_j)
+open('_site/politica-pixel.html','w',encoding='utf-8').write(_j)
