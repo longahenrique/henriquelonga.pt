@@ -4,6 +4,7 @@ src='gerador/home.html'
 GOATCOUNTER='henriquelonga'   # codigo da conta GoatCounter; None = sem estatisticas
 GSC_META=None      # valor do meta google-site-verification; None = nao usado
 SITE='https://henriquelonga.pt'
+JOGO_VISIVEL=True   # /politica-pixel: False = escondida (noindex, fora do sitemap); True = visível no Google, com descrição, ícone e imagem de partilha
 # ---- aviso no topo (None = sem aviso) ----
 MOTION_CSS='\n@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}*,*::before,*::after{transition:none!important;animation:none!important}}\n'
 NOTICE_ID='alerta-charles-2026-11'
@@ -894,7 +895,7 @@ if os.path.isdir('gerador/programa'):
     _o=_io.StringIO(); _w=_csv.writer(_o,lineterminator='\n'); _w.writerow(['tipo','categoria','nome','descricao','latitude','longitude']); _w.writerows(_rows)
     open('_site/programa-mapa/dados/programa-sesimbra.csv','w',encoding='utf-8-sig',newline='').write(_o.getvalue())
     open('_site/programa.html','w',encoding='utf-8').write(prog_page())
-urls=['/','/biografia','/programa','/opiniao/']+['/opiniao/'+r[1] for r in rows]+['/imprensa','/entrevista/livre-quer-sesimbra-de-15-minutos-e-plano-de-acao-climatica','/galeria','/privacidade','/acessibilidade']
+urls=(['/politica-pixel'] if JOGO_VISIVEL else [])+['/','/biografia','/programa','/opiniao/']+['/opiniao/'+r[1] for r in rows]+['/imprensa','/entrevista/livre-quer-sesimbra-de-15-minutos-e-plano-de-acao-climatica','/galeria','/privacidade','/acessibilidade']
 def _sm(u):
     img=''.join('<image:image><image:loc>%s/fotos/%s</image:loc></image:image>'%(SITE,ph['file']) for ph in PHOTOS) if u=='/galeria' else ''
     lm=('<lastmod>%s</lastmod>'%LASTMOD[u]) if u in LASTMOD else ''
@@ -930,9 +931,20 @@ for _f in glob.glob('_site/*.html')+glob.glob('_site/opiniao/*.html'):
     if _old in _t: _t=_t.replace(_old,_new)
     open(_f,'w',encoding='utf-8').write(_t)
 
-# ---------- /politica-pixel: página escondida (sem link no site, fora do sitemap, noindex) ----------
+# ---------- /politica-pixel ----------
+# (JOGO_VISIVEL está definido no topo do ficheiro)
 # escrita no fim, para não passar pelos ajustes feitos às restantes páginas
+JOGO_URL=SITE+'/politica-pixel'
+JOGO_TIT='Política Pixel: simula a política em Portugal'
+JOGO_DESC='Jogo grátis de simulação política. Cria um partido, faz campanha e ganha as eleições legislativas ou autárquicas, e depois governa. Escolhe um dos 308 concelhos ou o país inteiro.'
 _j=open('gerador/politica-pixel.html',encoding='utf-8').read()
-if 'name="robots"' not in _j:
-    _j=_j.replace('<head>','<head>\n<meta name="robots" content="noindex,nofollow,noarchive,nosnippet">',1)
+for _f,_d in (('politica-pixel-banner.jpg','og/politica-pixel.jpg'),('pp-icon-48.png','pp-icon-48.png'),('pp-icon-192.png','pp-icon-192.png'),('pp-apple-touch.png','pp-apple-touch.png')):
+    shutil.copy('gerador/'+_f,'_site/'+_d)
+_ld=json.dumps({"@context":"https://schema.org","@type":"VideoGame","name":"Política Pixel","url":JOGO_URL,"description":JOGO_DESC,"inLanguage":["pt-PT","en"],"genre":"Simulação","applicationCategory":"Game","operatingSystem":"Qualquer (navegador)","image":SITE+"/og/politica-pixel.jpg","isAccessibleForFree":True,"playMode":"SinglePlayer","offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"}},ensure_ascii=False)
+_ex=('<meta name="robots" content="index,follow,max-image-preview:large">' if JOGO_VISIVEL else '<meta name="robots" content="noindex,nofollow,noarchive,nosnippet">')
+_ex+=('\n<meta name="description" content="%s">\n<link rel="canonical" href="%s">\n<meta property="og:type" content="website"><meta property="og:site_name" content="Política Pixel"><meta property="og:locale" content="pt_PT"><meta property="og:title" content="%s"><meta property="og:description" content="%s"><meta property="og:url" content="%s"><meta property="og:image" content="%s/og/politica-pixel.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Política Pixel: simula a política em Portugal. henriquelonga.pt/politica-pixel">\n<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="%s"><meta name="twitter:description" content="%s"><meta name="twitter:image" content="%s/og/politica-pixel.jpg">\n<link rel="icon" type="image/png" sizes="48x48" href="/pp-icon-48.png"><link rel="icon" type="image/png" sizes="192x192" href="/pp-icon-192.png"><link rel="apple-touch-icon" href="/pp-apple-touch.png"><meta name="theme-color" content="#efeae2">\n<script type="application/ld+json">%s</script>'%(JOGO_DESC,JOGO_URL,JOGO_TIT,JOGO_DESC,JOGO_URL,SITE,JOGO_TIT,JOGO_DESC,SITE,_ld)) if JOGO_VISIVEL else ''
+_j=re.sub(r'<meta name="robots"[^>]*>\n?','',_j)
+_j=_j.replace('<head>','<head>\n'+_ex,1)
+if JOGO_VISIVEL: _j=re.sub(r'<link rel="icon" href="data:[^>]*>\n?','',_j,count=1)
+if JOGO_VISIVEL: _j=_j.replace('<title>Política Pixel</title>','<title>'+JOGO_TIT+'</title>',1)
 open('_site/politica-pixel.html','w',encoding='utf-8').write(_j)
