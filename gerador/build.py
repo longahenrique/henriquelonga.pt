@@ -936,7 +936,7 @@ for _f in glob.glob('_site/*.html')+glob.glob('_site/opiniao/*.html'):
 # escrita no fim, para não passar pelos ajustes feitos às restantes páginas
 JOGO_URL=SITE+'/politica-pixel'
 JOGO_TIT='Política Pixel'
-JOGO_DESC='Jogo grátis de simulação política. Cria um partido, faz campanha e ganha as eleições legislativas, autárquicas ou europeias, ou segue uma carreira da Câmara a Belém. Escolhe um dos 308 concelhos ou o país inteiro.'
+JOGO_DESC='Jogo grátis de simulação política. Cria um partido, faz campanha e ganha as eleições legislativas, autárquicas ou europeias, ou segue uma carreira da Junta a Belém. Escolhe um dos 308 concelhos ou o país inteiro.'
 _j=open('gerador/politica-pixel.html',encoding='utf-8').read()
 for _f,_d in (('politica-pixel-banner.jpg','og/politica-pixel.jpg'),('pp-icon-48.png','pp-icon-48.png'),('pp-icon-192.png','pp-icon-192.png'),('pp-apple-touch.png','pp-apple-touch.png')):
     shutil.copy('gerador/'+_f,'_site/'+_d)
