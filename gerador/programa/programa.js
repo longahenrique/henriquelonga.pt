@@ -97,7 +97,7 @@ var ILU = (function () {
       pinheiro(30, 150, 0.8) + pinheiro(610, 156, 0.75) + '<path d="M0 232 Q320 216 640 230" stroke="#cfc6b0" stroke-width="8" fill="none"/>'
   };
   Object.keys(P2).forEach(function (k) { P[k] = P2[k]; });
-  function paisagem(v, nome) { return '<svg viewBox="0 0 640 250" role="img" aria-label="' + (nome ? 'Ilustração: ' + nome : 'Ilustração') + '">' + P[v] + '</svg>'; }
+  function paisagem(v, nome) { return '<svg viewBox="0 0 640 250" aria-hidden="true" focusable="false">' + P[v] + '</svg>'; }
   return { perfil: perfil, paisagem: paisagem };
 })();
 
@@ -879,7 +879,11 @@ var ILU = (function () {
   cartao(null); visibilidade(); urlSync = true;
   // ligação direta a um cartão: o Leaflet ignora o zoom enquanto a página ainda está a carregar (acontece no telemóvel), por isso tenta-se até o mapa realmente aproximar
   if (mHash && zonaDe(mHash[1])) {
-    var aplica = function () { map.invalidateSize(); escolher(mHash[1], true); el.scrollIntoView({ behavior: 'auto', block: 'start' }); };
+    var aplica = function () { map.invalidateSize(); escolher(mHash[1], true);
+      if (window.innerWidth <= 700 && postal) {   // telemóvel: pára com o cartão à vista e só um pouco do mapa por cima (só o mapa deixava a pessoa perdida)
+        var cab = document.querySelector('header'); var h = cab ? cab.offsetHeight : 0;
+        window.scrollTo(0, Math.max(0, postal.getBoundingClientRect().top + window.pageYOffset - h - 150));
+      } else el.scrollIntoView({ behavior: 'auto', block: 'start' }); };
     // no telemóvel há uma animação de zoom inicial que termina depois de a página carregar e desfaz a escolha: aplica-se de novo depois dela
     var depois = function () { aplica(); setTimeout(aplica, 500); setTimeout(aplica, 1200); };
     if (document.readyState === 'complete') setTimeout(depois, 300); else window.addEventListener('load', function () { setTimeout(depois, 300); });
