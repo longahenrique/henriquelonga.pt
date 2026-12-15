@@ -949,6 +949,7 @@ if os.path.isdir('gerador/politica-pixel-imprensa'):
     shutil.copytree('gerador/politica-pixel-imprensa','_site/pp-imprensa',dirs_exist_ok=True,ignore=shutil.ignore_patterns('index.html'))
     _pi=open('gerador/politica-pixel-imprensa/index.html',encoding='utf-8').read()
     _pi=re.sub(r'(src|href)="(?!https?:|/|mailto:|#)([^"]+\.(?:png|jpg|svg))"',r'\1="/pp-imprensa/\2"',_pi)
+    _pi=re.sub(r'url\((?!https?:|/)([^)]+\.(?:png|jpg|svg))\)',r'url(/pp-imprensa/\1)',_pi)
     _pi=_pi.replace('https://henriquelonga.pt/politica-pixel-imprensa/capa.png','https://henriquelonga.pt/pp-imprensa/capa.png').replace('href="https://henriquelonga.pt/politica-pixel-imprensa/"','href="https://henriquelonga.pt/politica-pixel-imprensa"')
     open('_site/politica-pixel-imprensa.html','w',encoding='utf-8').write(_pi)
 _ld=json.dumps({"@context":"https://schema.org","@type":"VideoGame","name":"Política Pixel","alternateName":"Política Pixel: simula a política em Portugal","url":JOGO_URL,"description":JOGO_DESC,"inLanguage":["pt-PT","en"],"genre":"Simulação","applicationCategory":"Game","operatingSystem":"Qualquer (navegador)","image":SITE+"/og/politica-pixel.jpg","isAccessibleForFree":True,"playMode":"SinglePlayer","offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"}},ensure_ascii=False)
