@@ -962,3 +962,19 @@ if JOGO_VISIVEL: _j=re.sub(r'<link rel="icon" href="data:[^>]*>\n?','',_j,count=
 if JOGO_VISIVEL: _j=_j.replace('<title>Política Pixel</title>','<title>'+JOGO_TIT+'</title>',1)
 # (o ecrã inteiro ao primeiro clique já vem dentro do próprio jogo)
 open('_site/politica-pixel.html','w',encoding='utf-8').write(_j)
+
+# ---------- /pp-teste (versão de testes, escondida) ----------
+# Se existir gerador/politica-pixel-teste.html, é publicada em /pp-teste:
+# fora do Google (noindex), fora do sitemap, sem ligações no site, sem service worker e com uma faixa «VERSÃO DE TESTES».
+# O endereço não começa por /politica-pixel para o service worker do jogo verdadeiro não a apanhar.
+if os.path.isfile('gerador/politica-pixel-teste.html'):
+    _t=open('gerador/politica-pixel-teste.html',encoding='utf-8').read()
+    _t=re.sub(r'<meta name="robots"[^>]*>\n?','',_t)
+    _t=re.sub(r'<link rel="manifest"[^>]*>\n?','',_t)
+    _t=re.sub(r"<script>if\('serviceWorker' in navigator.*?</script>\n?",'',_t,flags=re.S)
+    _t=re.sub(r'<link rel="canonical"[^>]*>\n?','',_t)
+    _t=_t.replace('<head>','<head>\n<meta name="robots" content="noindex,nofollow,noarchive,nosnippet">',1)
+    _t=re.sub(r'<title>[^<]*</title>','<title>TESTE · Política Pixel</title>',_t,count=1)
+    _t=_t.replace('</body>','<div aria-hidden="true" style="position:fixed;left:0;bottom:0;z-index:99999;pointer-events:none;background:#c8312b;color:#fff;font:700 11px/1 monospace;letter-spacing:1px;padding:4px 8px;opacity:.85">VERSÃO DE TESTES</div>\n<script>try{navigator.serviceWorker&&navigator.serviceWorker.getRegistrations().then(R=>R.forEach(r=>{if(r.scope.indexOf("/pp-teste")>=0)r.unregister()}))}catch(e){}</script>\n</body>',1)
+    open('_site/pp-teste.html','w',encoding='utf-8').write(_t)
+    print('Versão de testes em /pp-teste')

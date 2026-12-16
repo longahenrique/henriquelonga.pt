@@ -47902,7 +47902,7 @@
    ],
    "direcao": "center",
    "minZoom": 13,
-   "frase": "Sampaio ganha o futuro tribunal.",
+   "frase": "Sampaio ganha o novo Palácio da Justiça, painéis solares partilhados na escola secundária e ligações novas à Quinta do Conde e às localidades vizinhas.",
    "ilustracao": {
     "tipo": "paisagem",
     "variante": "sampaio"
@@ -47912,10 +47912,16 @@
      "t": "Construção do novo Palácio da Justiça de Sesimbra."
     },
     {
-     "t": "Autocarro circular que liga a freguesia do Castelo e transporte a pedido."
+     "t": "Projeto-piloto de uma comunidade de energia renovável na Escola Secundária de Sampaio."
     },
     {
-     "t": "Projeto-piloto de uma comunidade de energia renovável na Escola Secundária de Sampaio."
+     "t": "Estrada dos Almocreves pavimentada e com ciclovia, da Quinta do Conde a Sampaio."
+    },
+    {
+     "t": "Ciclovias a ligar Sampaio a Santana, à Cotovia e ao Zambujal."
+    },
+    {
+     "t": "Autocarro circular que liga a freguesia do Castelo e transporte a pedido."
     }
    ],
    "limite": [
