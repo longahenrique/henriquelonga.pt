@@ -948,7 +948,7 @@ if os.path.isdir('gerador/politica-pixel-imprensa'):
     # página em /politica-pixel-imprensa (sem barra no fim); as imagens ficam em /pp-imprensa/
     shutil.copytree('gerador/politica-pixel-imprensa','_site/pp-imprensa',dirs_exist_ok=True,ignore=shutil.ignore_patterns('index.html'))
     _pi=open('gerador/politica-pixel-imprensa/index.html',encoding='utf-8').read()
-    _pi=re.sub(r'(src|href)="(?!https?:|/|mailto:|#)([^"]+\.(?:png|jpg|svg))"',r'\1="/pp-imprensa/\2"',_pi)
+    _pi=re.sub(r'(src|href)="(?!https?:|/|mailto:|#)([^"]+\.(?:png|jpg|svg|zip))"',r'\1="/pp-imprensa/\2"',_pi)
     _pi=re.sub(r'url\((?!https?:|/)([^)]+\.(?:png|jpg|svg))\)',r'url(/pp-imprensa/\1)',_pi)
     _pi=_pi.replace('https://henriquelonga.pt/politica-pixel-imprensa/capa.png','https://henriquelonga.pt/pp-imprensa/capa.png').replace('href="https://henriquelonga.pt/politica-pixel-imprensa/"','href="https://henriquelonga.pt/politica-pixel-imprensa"')
     open('_site/politica-pixel-imprensa.html','w',encoding='utf-8').write(_pi)
