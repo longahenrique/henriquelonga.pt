@@ -2,7 +2,7 @@
 titulo: Estamos exaustos
 data: 2025-11-01
 meio: Diário do Distrito
-linha: Publicado no Diário do Distrito em {data}.
+linha: Publicado no Diário do Distrito a {data}.
 link: https://diariodistrito.sapo.pt/estamos-exaustos/
 link-texto: Ler no Diário do Distrito
 descricao: Os jovens não estão apáticos, estão exaustos: falta de tempo, transportes, habitação e precariedade no distrito de Setúbal.
