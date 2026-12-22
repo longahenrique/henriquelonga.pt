@@ -962,6 +962,12 @@ if JOGO_VISIVEL: _j=re.sub(r'<link rel="icon" href="data:[^>]*>\n?','',_j,count=
 if JOGO_VISIVEL: _j=_j.replace('<title>Política Pixel</title>','<title>'+JOGO_TIT+'</title>',1)
 # (o ecrã inteiro ao primeiro clique já vem dentro do próprio jogo)
 open('_site/politica-pixel.html','w',encoding='utf-8').write(_j)
+# versões num ficheiro pequeno: o jogo aberto verifica aqui se há versão nova, sem descarregar a página inteira
+def _ver(h):
+    m=re.search(r'class="versao"[^>]*>([^<]+)<',h); return m.group(1).strip() if m else ''
+_vs={'main':_ver(_j)}
+if os.path.isfile('gerador/politica-pixel-teste.html'): _vs['teste']=_ver(open('gerador/politica-pixel-teste.html',encoding='utf-8').read())
+open('_site/pp-versao.json','w',encoding='utf-8').write(json.dumps(_vs,ensure_ascii=False))
 
 # ---------- /pp-teste (versão de testes, escondida) ----------
 # Se existir gerador/politica-pixel-teste.html, é publicada em /pp-teste:
