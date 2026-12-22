@@ -6,7 +6,7 @@ GSC_META=None      # valor do meta google-site-verification; None = nao usado
 SITE='https://henriquelonga.pt'
 JOGO_VISIVEL=True   # /politica-pixel: False = escondida (noindex, fora do sitemap); True = visível no Google, com descrição, ícone e imagem de partilha
 # ---- aviso no topo (None = sem aviso) ----
-MOTION_CSS='\n@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}*,*::before,*::after{transition:none!important;animation:none!important}}\n'
+MOTION_CSS='\nhtml{scrollbar-gutter:stable}\n@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}*,*::before,*::after{transition:none!important;animation:none!important}}\n'
 NOTICE_ID='alerta-charles-2026-11'
 NOTICE_UNTIL='2026-11-11T23:59:59+00:00'   # Lisboa em novembro = UTC+0
 NOTICE_ON=False   # True liga o aviso no topo; False desliga-o
@@ -155,7 +155,7 @@ bio_css='''
 .results h2{margin-bottom:6px;font-size:clamp(24px,3.4vw,30px);line-height:1.2}
 .results{padding-bottom:10px}
 .results .res-dl+h3{margin-top:64px}
-.results h3{margin:36px 0 12px;font:800 21px/1.2 Archivo,"Helvetica Neue",Arial,sans-serif}
+.results h3{margin:36px 0 12px;font:800 22px/1.2 Archivo,"Helvetica Neue",Arial,sans-serif}
 .res-dl{display:grid;grid-template-rows:auto auto;grid-auto-flow:column;grid-template-columns:10% 13.5% 20% 16% 8.5% 12% 9.5% 10.5%;margin:0 0 10px;padding:0;font:500 17px/1.35 Archivo,"Helvetica Neue",Arial,sans-serif}
 .res-dl dt{margin:0;padding:0 10px 12px 0;border-bottom:2px solid var(--ink);font-weight:800;white-space:nowrap}
 .res-dl dd{white-space:nowrap}
@@ -163,7 +163,7 @@ bio_css='''
 .res-dl dt.ab::before{content:attr(data-short);content:attr(data-short) / ""}
 .res-dl dd{margin:0;padding:13px 10px 0 0}
 @media(max-width:980px){.res-dl dt.ab .sr{position:static;width:auto;height:auto;margin:0;overflow:visible;clip:auto}.res-dl dt.ab::before{content:none}.res-dl dt,.res-dl dd{white-space:normal}.res-dl{grid-template-rows:none;grid-auto-flow:row;grid-template-columns:minmax(0,1fr) 9em;column-gap:0}.res-dl dt,.res-dl dd{padding:11px 0;border:0;border-top:2px solid rgba(20,20,20,.3)}.res-dl dt:first-of-type,.res-dl dt:first-of-type+dd{border-top-color:var(--ink)}.res-dl dt{font-weight:500;font-size:16px;text-align:left;padding-right:18px}.res-dl dd{text-align:right;font-weight:800}.res-dl dt,.res-dl dd{display:flex;align-items:center;line-height:22px}.res-dl dd{justify-content:flex-end}}
-@media(max-width:600px){#bio h1{margin-bottom:18px}.results h3{font-size:21px}}
+@media(max-width:600px){#bio h1{margin-bottom:18px}.results h3{font-size:22px}}
 '''
 SOCIAL_META='<meta property="og:site_name" content="Henrique Longa">\n<meta name="twitter:site" content="@henriquelonga">\n<meta name="twitter:creator" content="@henriquelonga">'
 PROFILE_META='<meta property="profile:first_name" content="Henrique">\n<meta property="profile:last_name" content="Longa">'
@@ -975,6 +975,6 @@ if os.path.isfile('gerador/politica-pixel-teste.html'):
     _t=re.sub(r'<link rel="canonical"[^>]*>\n?','',_t)
     _t=_t.replace('<head>','<head>\n<meta name="robots" content="noindex,nofollow,noarchive,nosnippet">',1)
     _t=re.sub(r'<title>[^<]*</title>','<title>TESTE · Política Pixel</title>',_t,count=1)
-    _t=_t.replace('</body>','<div aria-hidden="true" style="position:fixed;left:0;bottom:0;z-index:99999;pointer-events:none;background:#c8312b;color:#fff;font:700 11px/1 monospace;letter-spacing:1px;padding:4px 8px;opacity:.85">VERSÃO DE TESTES</div>\n<script>try{navigator.serviceWorker&&navigator.serviceWorker.getRegistrations().then(R=>R.forEach(r=>{if(r.scope.indexOf("/pp-teste")>=0)r.unregister()}))}catch(e){}</script>\n</body>',1)
+    _t=_t.replace('</body>','<div aria-hidden="true" style="position:fixed;left:50%;top:0;transform:translateX(-50%);z-index:99999;pointer-events:none;background:#c8312b;color:#fff;font:700 9px/1 monospace;letter-spacing:1px;padding:calc(2px + env(safe-area-inset-top,0px)) 6px 2px;opacity:.9">TESTE</div>\n<script>try{navigator.serviceWorker&&navigator.serviceWorker.getRegistrations().then(R=>R.forEach(r=>{if(r.scope.indexOf("/pp-teste")>=0)r.unregister()}))}catch(e){}</script>\n</body>',1)
     open('_site/pp-teste.html','w',encoding='utf-8').write(_t)
     print('Versão de testes em /pp-teste')
