@@ -2,7 +2,7 @@
 titulo: A minha carta ao Pai Natal
 data: 2026-12-20
 meio: Eu Voto
-linha: Publicado na rubrica Eu Opino do Eu Voto, a {data}.
+linha: Publicado na rubrica Eu Opino do Eu Voto a {data}.
 link: https://www.instagram.com/p/DhK18_pl3ZK/?img_index=1
 link-texto: Ver publicação no Instagram
 descricao: Mais do que esperar pelo Pai Natal, precisamos da coragem política para pôr a habitação, a mobilidade, o território e a juventude no centro da agenda.
