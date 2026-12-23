@@ -1027,6 +1027,11 @@ html:not(.telH) body:not(.mob) #pIn>.bars:not(.big) .pn{min-width:0;overflow:hid
 .prevOn b>.prevA,.prevA{display:inline-flex!important;justify-content:center;align-items:center;width:10px!important;height:10px!important;line-height:10px!important;font-size:14px!important;vertical-align:baseline!important;margin-left:3px!important;overflow:visible}
 /* realce das opções: contorno mais fino, para dentro, com um leve fundo amarelo (células vizinhas não se tocam) */
 .prevOn{outline:2px dashed #e0a800!important;outline-offset:-5px!important;background:rgba(245,197,24,.12)!important}
+/* realce: moldura desenhada por dentro das linhas separadoras, à mesma distância de todos os lados */
+.prevOn{outline:none!important;background:none!important;position:relative}
+.prevOn::after{content:"";position:absolute;inset:2px;border:2px dashed #e0a800;background:rgba(245,197,24,.12);pointer-events:none}
+.prevOn>*{position:relative;z-index:1}
+.prevOn b>.prevA,.prevA{font-size:13px!important}
 </style>
 </head>
 <body>
