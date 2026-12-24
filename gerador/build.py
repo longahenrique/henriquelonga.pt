@@ -961,11 +961,14 @@ _j=_j.replace('<head>','<head>\n'+_ex,1)
 if JOGO_VISIVEL: _j=re.sub(r'<link rel="icon" href="data:[^>]*>\n?','',_j,count=1)
 if JOGO_VISIVEL: _j=_j.replace('<title>Política Pixel</title>','<title>'+JOGO_TIT+'</title>',1)
 # (o ecrã inteiro ao primeiro clique já vem dentro do próprio jogo)
+import hashlib as _hl
+_bid=_hl.sha1(_j.encode('utf-8')).hexdigest()[:10]
+_j=_j.replace('<head>','<head>\n<meta name="pp-build" content="'+_bid+'">',1)
 open('_site/politica-pixel.html','w',encoding='utf-8').write(_j)
 # versões num ficheiro pequeno: o jogo aberto verifica aqui se há versão nova, sem descarregar a página inteira
 def _ver(h):
     m=re.search(r'class="versao"[^>]*>([^<]+)<',h); return m.group(1).strip() if m else ''
-_vs={'main':_ver(_j)}
+_vs={'main':_ver(_j),'mainB':_bid}
 if os.path.isfile('gerador/politica-pixel-teste.html'): _vs['teste']=_ver(open('gerador/politica-pixel-teste.html',encoding='utf-8').read())
 open('_site/pp-versao.json','w',encoding='utf-8').write(json.dumps(_vs,ensure_ascii=False))
 
