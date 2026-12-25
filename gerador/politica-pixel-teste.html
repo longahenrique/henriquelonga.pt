@@ -1291,8 +1291,8 @@ html.telH #mandato>.mgrid>*{min-height:0;max-height:100%!important;height:auto!i
 /* telemóvel deitado: coluna da direita com contorno fixo; o cartão desliza dentro dele, as setas vêm logo a seguir e o botão do trimestre fica em baixo, sem nada por trás */
 html.telH #mandato .mright{display:flex!important;flex-direction:column!important;overflow:hidden!important;gap:6px}
 html.telH #mandato .mright>*{flex:none}
-html.telH #mandato .mright>#mCartas{flex:0 1 auto!important;min-height:0!important;max-height:none!important;overflow-y:auto!important;border:3px solid #141414;background:var(--card);box-sizing:border-box}
-html.telH #mandato .mright>#mCartas>.carta{border:0!important;box-shadow:none!important}
+html.telH #mandato .mright>#mCartas{flex:0 1 auto!important;min-height:0!important;max-height:none!important;overflow-y:hidden!important;overflow-x:auto!important;scroll-snap-type:x mandatory!important;overscroll-behavior:contain!important;align-items:stretch!important;border:3px solid #141414;background:var(--card);box-sizing:border-box}
+html.telH #mandato .mright>#mCartas>.carta{border:0!important;box-shadow:none!important;scroll-snap-align:start!important;scroll-snap-stop:always!important;height:auto!important;max-height:100%!important;overflow-y:auto!important;overscroll-behavior:contain!important;align-self:stretch!important}
 html.telH #mandato .mright>#cDots{margin:2px 0!important}
 html.telH #mandato .mright>#bTri{margin-top:auto!important;position:static!important}
 
@@ -1309,6 +1309,10 @@ body.mob #fim small,html.telH #fim small,body.mob #fim .sub,html.telH #fim .sub{
 
 body.mob .presK small,html.telH .presK small,body.mob .pReac small,html.telH .pReac small{font-size:12px!important}
 body.mob #modalIn .memb span b,html.telH #modalIn .memb span b{font-size:12px!important}
+
+/* deslizar muda um cartão de cada vez */
+body.mob #mCartas>.carta,html.telH #mCartas>.carta{scroll-snap-stop:always!important;scroll-snap-align:start}
+body.mob #mCartas{overscroll-behavior-x:contain}
 </style>
 </head>
 <body>
