@@ -2,7 +2,7 @@
 titulo: Discurso de ódio: “Não é preconceito, é só uma opinião…”
 data: 2025-03-11
 meio: O Setubalense
-linha: Publicado n’O Setubalense em {data}.
+linha: Publicado n’O Setubalense a {data}.
 descricao: O discurso de ódio não pode ser normalizado. Se queremos um futuro mais justo e inclusivo, temos de nos levantar contra ele. Sempre.
 ---
 

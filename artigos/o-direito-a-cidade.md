@@ -2,7 +2,7 @@
 titulo: O direito à cidade
 data: 2026-06-01
 meio: Progressistas
-linha: Publicado no Progressistas em {data}.
+linha: Publicado no Progressistas a {data}.
 link: https://progressistas.pt/artigo/o-direito-a-cidade
 link-texto: Ler no Progressistas
 descricao: O direito à cidade é o direito de habitar, participar e viver com dignidade e equidade no espaço partilhado: habitação, mobilidade, ambiente e democracia local.

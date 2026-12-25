@@ -2,7 +2,7 @@
 titulo: Regionalização: Temos medo de decidir o nosso futuro?
 data: 2026-04-05
 meio: Eu Voto
-linha: Publicado na rubrica Eu Opino do Eu Voto, em {data}.
+linha: Publicado na rubrica Eu Opino do Eu Voto a {data}.
 link: https://www.instagram.com/p/DWv10Sslgmf/?igsh=MWt5Z251dnE2eW9nZQ%3D%3D
 link-texto: Ver publicação no Instagram
 descricao: Regionalizar não é dividir o país, é multiplicá-lo. O medo da regionalização é o medo da maturidade democrática.

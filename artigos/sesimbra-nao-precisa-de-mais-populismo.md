@@ -1,8 +1,8 @@
 ---
-titulo: Sesimbra não precisa de mais populismo
+titulo: Sesimbra não precisa de mais populismo!
 data: 2026-09-16
 meio: O Setubalense
-linha: Publicado n’O Setubalense em {data}.
+linha: Publicado n’O Setubalense a {data}.
 descricao: Sesimbra tem desafios reais que exigem soluções reais. Precisa de sobriedade e de união, e não de aproveitamento político e alarmismo.
 ---
 
