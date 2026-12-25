@@ -6,7 +6,7 @@ GSC_META=None      # valor do meta google-site-verification; None = nao usado
 SITE='https://henriquelonga.pt'
 JOGO_VISIVEL=True   # /politica-pixel: False = escondida (noindex, fora do sitemap); True = visível no Google, com descrição, ícone e imagem de partilha
 # ---- aviso no topo (None = sem aviso) ----
-MOTION_CSS='\n@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}*,*::before,*::after{transition:none!important;animation:none!important}}\n'
+MOTION_CSS='\nhtml{scrollbar-gutter:stable}\n@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}*,*::before,*::after{transition:none!important;animation:none!important}}\n'
 NOTICE_ID='alerta-charles-2026-11'
 NOTICE_UNTIL='2026-11-11T23:59:59+00:00'   # Lisboa em novembro = UTC+0
 NOTICE_ON=False   # True liga o aviso no topo; False desliga-o
@@ -155,7 +155,7 @@ bio_css='''
 .results h2{margin-bottom:6px;font-size:clamp(24px,3.4vw,30px);line-height:1.2}
 .results{padding-bottom:10px}
 .results .res-dl+h3{margin-top:64px}
-.results h3{margin:36px 0 12px;font:800 21px/1.2 Archivo,"Helvetica Neue",Arial,sans-serif}
+.results h3{margin:36px 0 12px;font:800 22px/1.2 Archivo,"Helvetica Neue",Arial,sans-serif}
 .res-dl{display:grid;grid-template-rows:auto auto;grid-auto-flow:column;grid-template-columns:10% 13.5% 20% 16% 8.5% 12% 9.5% 10.5%;margin:0 0 10px;padding:0;font:500 17px/1.35 Archivo,"Helvetica Neue",Arial,sans-serif}
 .res-dl dt{margin:0;padding:0 10px 12px 0;border-bottom:2px solid var(--ink);font-weight:800;white-space:nowrap}
 .res-dl dd{white-space:nowrap}
@@ -163,7 +163,7 @@ bio_css='''
 .res-dl dt.ab::before{content:attr(data-short);content:attr(data-short) / ""}
 .res-dl dd{margin:0;padding:13px 10px 0 0}
 @media(max-width:980px){.res-dl dt.ab .sr{position:static;width:auto;height:auto;margin:0;overflow:visible;clip:auto}.res-dl dt.ab::before{content:none}.res-dl dt,.res-dl dd{white-space:normal}.res-dl{grid-template-rows:none;grid-auto-flow:row;grid-template-columns:minmax(0,1fr) 9em;column-gap:0}.res-dl dt,.res-dl dd{padding:11px 0;border:0;border-top:2px solid rgba(20,20,20,.3)}.res-dl dt:first-of-type,.res-dl dt:first-of-type+dd{border-top-color:var(--ink)}.res-dl dt{font-weight:500;font-size:16px;text-align:left;padding-right:18px}.res-dl dd{text-align:right;font-weight:800}.res-dl dt,.res-dl dd{display:flex;align-items:center;line-height:22px}.res-dl dd{justify-content:flex-end}}
-@media(max-width:600px){#bio h1{margin-bottom:18px}.results h3{font-size:21px}}
+@media(max-width:600px){#bio h1{margin-bottom:18px}.results h3{font-size:22px}}
 '''
 SOCIAL_META='<meta property="og:site_name" content="Henrique Longa">\n<meta name="twitter:site" content="@henriquelonga">\n<meta name="twitter:creator" content="@henriquelonga">'
 PROFILE_META='<meta property="profile:first_name" content="Henrique">\n<meta property="profile:last_name" content="Longa">'
@@ -945,7 +945,13 @@ for _f,_d in (('politica-pixel-banner.jpg','og/politica-pixel.jpg'),('pp-icon-48
 for _f in ('pp-sw.js','pp-manifest.webmanifest','pp-icon-512.png'):
     shutil.copy('gerador/'+_f,'_site/'+_f)
 if os.path.isdir('gerador/politica-pixel-imprensa'):
-    shutil.copytree('gerador/politica-pixel-imprensa','_site/politica-pixel-imprensa',dirs_exist_ok=True)
+    # página em /politica-pixel-imprensa (sem barra no fim); as imagens ficam em /pp-imprensa/
+    shutil.copytree('gerador/politica-pixel-imprensa','_site/pp-imprensa',dirs_exist_ok=True,ignore=shutil.ignore_patterns('index.html'))
+    _pi=open('gerador/politica-pixel-imprensa/index.html',encoding='utf-8').read()
+    _pi=re.sub(r'(src|href)="(?!https?:|/|mailto:|#)([^"]+\.(?:png|jpg|svg|zip))"',r'\1="/pp-imprensa/\2"',_pi)
+    _pi=re.sub(r'url\((?!https?:|/)([^)]+\.(?:png|jpg|svg))\)',r'url(/pp-imprensa/\1)',_pi)
+    _pi=_pi.replace('https://henriquelonga.pt/politica-pixel-imprensa/capa.png','https://henriquelonga.pt/pp-imprensa/capa.png').replace('href="https://henriquelonga.pt/politica-pixel-imprensa/"','href="https://henriquelonga.pt/politica-pixel-imprensa"')
+    open('_site/politica-pixel-imprensa.html','w',encoding='utf-8').write(_pi)
 _ld=json.dumps({"@context":"https://schema.org","@type":"VideoGame","name":"Política Pixel","alternateName":"Política Pixel: simula a política em Portugal","url":JOGO_URL,"description":JOGO_DESC,"inLanguage":["pt-PT","en"],"genre":"Simulação","applicationCategory":"Game","operatingSystem":"Qualquer (navegador)","image":SITE+"/og/politica-pixel.jpg","isAccessibleForFree":True,"playMode":"SinglePlayer","offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"}},ensure_ascii=False)
 _ex=('<meta name="robots" content="index,follow,max-image-preview:large">' if JOGO_VISIVEL else '<meta name="robots" content="noindex,nofollow,noarchive,nosnippet">')
 _ex+=('\n<meta name="description" content="%s">\n<link rel="canonical" href="%s">\n<meta property="og:type" content="website"><meta property="og:site_name" content="Política Pixel"><meta property="og:locale" content="pt_PT"><meta property="og:title" content="%s"><meta property="og:description" content="%s"><meta property="og:url" content="%s"><meta property="og:image" content="%s/og/politica-pixel.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Política Pixel: simula a política em Portugal. henriquelonga.pt/politica-pixel">\n<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="%s"><meta name="twitter:description" content="%s"><meta name="twitter:image" content="%s/og/politica-pixel.jpg">\n<link rel="icon" type="image/png" sizes="48x48" href="/pp-icon-48.png"><link rel="icon" type="image/png" sizes="192x192" href="/pp-icon-192.png"><link rel="apple-touch-icon" href="/pp-apple-touch.png"><meta name="theme-color" content="#efeae2">\n<script type="application/ld+json">%s</script>'%(JOGO_DESC,JOGO_URL,JOGO_TIT,JOGO_DESC,JOGO_URL,SITE,JOGO_TIT,JOGO_DESC,SITE,_ld)) if JOGO_VISIVEL else ''
@@ -955,4 +961,29 @@ _j=_j.replace('<head>','<head>\n'+_ex,1)
 if JOGO_VISIVEL: _j=re.sub(r'<link rel="icon" href="data:[^>]*>\n?','',_j,count=1)
 if JOGO_VISIVEL: _j=_j.replace('<title>Política Pixel</title>','<title>'+JOGO_TIT+'</title>',1)
 # (o ecrã inteiro ao primeiro clique já vem dentro do próprio jogo)
+import hashlib as _hl
+_bid=_hl.sha1(_j.encode('utf-8')).hexdigest()[:10]
+_j=_j.replace('<head>','<head>\n<meta name="pp-build" content="'+_bid+'">',1)
 open('_site/politica-pixel.html','w',encoding='utf-8').write(_j)
+# versões num ficheiro pequeno: o jogo aberto verifica aqui se há versão nova, sem descarregar a página inteira
+def _ver(h):
+    m=re.search(r'class="versao"[^>]*>([^<]+)<',h); return m.group(1).strip() if m else ''
+_vs={'main':_ver(_j),'mainB':_bid}
+if os.path.isfile('gerador/politica-pixel-teste.html'): _vs['teste']=_ver(open('gerador/politica-pixel-teste.html',encoding='utf-8').read())
+open('_site/pp-versao.json','w',encoding='utf-8').write(json.dumps(_vs,ensure_ascii=False))
+
+# ---------- /pp-teste (versão de testes, escondida) ----------
+# Se existir gerador/politica-pixel-teste.html, é publicada em /pp-teste:
+# fora do Google (noindex), fora do sitemap, sem ligações no site, sem service worker e com uma faixa «VERSÃO DE TESTES».
+# O endereço não começa por /politica-pixel para o service worker do jogo verdadeiro não a apanhar.
+if os.path.isfile('gerador/politica-pixel-teste.html'):
+    _t=open('gerador/politica-pixel-teste.html',encoding='utf-8').read()
+    _t=re.sub(r'<meta name="robots"[^>]*>\n?','',_t)
+    _t=re.sub(r'<link rel="manifest"[^>]*>\n?','',_t)
+    _t=re.sub(r"<script>if\('serviceWorker' in navigator.*?</script>\n?",'',_t,flags=re.S)
+    _t=re.sub(r'<link rel="canonical"[^>]*>\n?','',_t)
+    _t=_t.replace('<head>','<head>\n<meta name="robots" content="noindex,nofollow,noarchive,nosnippet">',1)
+    _t=re.sub(r'<title>[^<]*</title>','<title>TESTE · Política Pixel</title>',_t,count=1)
+    _t=_t.replace('</body>','<div aria-hidden="true" style="position:fixed;left:50%;top:0;transform:translateX(-50%);z-index:99999;pointer-events:none;background:#c8312b;color:#fff;font:700 9px/1 monospace;letter-spacing:1px;padding:calc(2px + env(safe-area-inset-top,0px)) 6px 2px;opacity:.9">TESTE</div>\n<script>try{navigator.serviceWorker&&navigator.serviceWorker.getRegistrations().then(R=>R.forEach(r=>{if(r.scope.indexOf("/pp-teste")>=0)r.unregister()}))}catch(e){}</script>\n</body>',1)
+    open('_site/pp-teste.html','w',encoding='utf-8').write(_t)
+    print('Versão de testes em /pp-teste')
