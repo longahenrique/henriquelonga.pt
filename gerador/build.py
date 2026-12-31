@@ -1016,3 +1016,24 @@ if os.path.isfile('gerador/politica-pixel-teste.html'):
     _t=LETRAS_EXTERNAS(_t)
     open('_site/pp-teste.html','w',encoding='utf-8').write(_t)
     print('Versão de testes em /pp-teste')
+
+# ---------- manutenção ----------
+# Página «Em manutenção» sempre publicada em /manutencao (site) e /pp-manutencao (jogo).
+# Para a pôr no lugar do site inteiro, criar na raiz do repositório o ficheiro MANUTENCAO.
+# Para a pôr no lugar do jogo, criar o ficheiro MANUTENCAO-JOGO. Apagar o ficheiro volta a pôr tudo como estava.
+# Os jogos guardados ficam no dispositivo de cada jogador e não são tocados.
+_man=open('gerador/manutencao.html',encoding='utf-8').read()
+_manj=open('gerador/manutencao-jogo.html',encoding='utf-8').read()
+open('_site/manutencao.html','w',encoding='utf-8').write(_man)
+open('_site/pp-manutencao.html','w',encoding='utf-8').write(_manj)
+_JOGO=('politica-pixel.html','pp-teste.html','pp-manutencao.html')
+if os.path.isfile('MANUTENCAO'):
+    _sem_robots=re.sub(r'<meta name="robots"[^>]*>','',_man)
+    for _r,_ds,_fs in os.walk('_site'):
+        for _f in _fs:
+            if _f.endswith('.html') and not (_r=='_site' and _f in _JOGO+('manutencao.html',)):
+                open(os.path.join(_r,_f),'w',encoding='utf-8').write(_sem_robots)
+    print('MANUTENÇÃO: o site mostra a página «Em manutenção»')
+if os.path.isfile('MANUTENCAO-JOGO'):
+    open('_site/politica-pixel.html','w',encoding='utf-8').write(re.sub(r'<meta name="robots"[^>]*>','<meta name="pp-manutencao" content="1">',_manj))
+    print('MANUTENÇÃO: o jogo mostra a página «Em manutenção»')
