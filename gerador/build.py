@@ -981,6 +981,14 @@ if GOATCOUNTER: _ex+='\n<script data-goatcounter="https://%s.goatcounter.com/cou
 _j=_j.replace('<head>','<head>\n'+_ex,1)
 if JOGO_VISIVEL: _j=re.sub(r'<link rel="icon" href="data:[^>]*>\n?','',_j,count=1)
 if JOGO_VISIVEL: _j=_j.replace('<title>Política Pixel</title>','<title>'+JOGO_TIT+'</title>',1)
+# Se o jogo não chegar ao ecrã inicial (o código parou a meio), mostra-se a página «Em manutenção» por cima.
+# Sinal de que arrancou: a última linha do código do jogo põe a imagem no botão #iLoc.
+# Os erros de extensões do navegador não contam, porque só se olha para esse sinal.
+_GUARDA=('<script>(function(){var t0=Date.now(),vazio=0;function f(){var i=document.getElementById("iLoc");'
+ 'if(i&&i.getAttribute("src")){return}if(i){vazio++}if(vazio>=5||Date.now()-t0>60000){var m=document.createElement("iframe");m.src="/pp-manutencao";m.title="Em manutenção";'
+ 'm.style.cssText="position:fixed;inset:0;width:100%;height:100%;border:0;z-index:2147483647;background:#faf6ea";document.body.appendChild(m);document.documentElement.style.overflow="hidden";return}'
+ 'setTimeout(f,1000)}addEventListener("load",function(){setTimeout(f,1000)})})()</script>\n')
+_j=_j.replace('</body>',_GUARDA+'</body>',1)
 # (o ecrã inteiro ao primeiro clique já vem dentro do próprio jogo)
 import hashlib as _hl
 _bid=_hl.sha1(_j.encode('utf-8')).hexdigest()[:10]
